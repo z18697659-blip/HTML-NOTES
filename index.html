@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Tutorial and Notes</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Authentication check - redirect to payment gate if not verified
+    (function() {
+      // Check if user has valid access
+      const storedPassword = sessionStorage.getItem('accessPassword');
+      
+      if (!storedPassword) {
+        // No valid session - redirect to payment gate
+        window.location.href = 'payment-gate.html';
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header>
+    <h1>R.Code By Riah</h1>
+    <div class="search-bar">
+      <input type="text" placeholder="Search HTML tags..." id="search-input">
+      <button type="button" id="search-button">Search</button>
+    </div>
+    <div class="auth-info">
+      <button id="logoutBtn" class="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <aside class="sidebar">
+      <h3>Table of Contents</h3>
+      <ul>
+        <li><a href="#basics">HTML Basics</a></li>
+        <li><a href="#elements">HTML Elements</a></li>
+        <li><a href="#structure">Document Structure</a></li>
+        <li><a href="#attributes">Attributes</a></li>
+        <li><a href="#common-elements">Common Elements</a></li>
+        <li><a href="#text-formatting">Text Formatting</a></li>
+        <li><a href="#all-tags">All HTML Tags</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+  <h1 id="basics">HTML Basics Tutorial and Notes</h1>
+  <p>HTML stands for <strong>HyperText Markup Language</strong>. It is the standard markup language for creating web pages and web applications. HTML describes the structure of a web page semantically and originally included cues for the appearance of the document.</p>
+
+  <h2 id="elements">HTML Elements</h2>
+  <p>HTML elements are the building blocks of HTML pages. They are represented by tags, written using angle brackets. Tags such as <code>&lt;img&gt;</code> and <code>&lt;input&gt;</code> introduce content into the page. Other tags like <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code> are used to group content for styling or shared attributes.</p>
+
+  <h2 id="structure">The HTML Document Structure</h2>
+  <ul>
+    <li>HTML documents are plain text files with extensions .html or .htm.</li>
+    <li>They start with a DOCTYPE declaration: <code>&lt;!DOCTYPE html&gt;</code></li>
+    <li>The root element is <code>&lt;html&gt;</code>, containing <code>&lt;head&gt;</code> and <code>&lt;body&gt;</code>.</li>
+    <li><code>&lt;head&gt;</code> contains meta-information like title and stylesheets.</li>
+    <li><code>&lt;body&gt;</code> contains the visible content.</li>
+  </ul>
+
+  <h2>General HTML Document Format</h2>
+  <p>Every HTML document follows a standard structure. Here's the basic template for an HTML5 document:</p>
+  <div class="example">
+    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Document Title&lt;/title&gt;
+  &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Your content goes here --&gt;
+  &lt;h1&gt;Hello World&lt;/h1&gt;
+  &lt;p&gt;This is a paragraph.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  </div>
+  <p><strong>Explanation of the template:</strong></p>
+  <ul>
+    <li><code>&lt;!DOCTYPE html&gt;</code>: Declares the document type and HTML version.</li>
+    <li><code>&lt;html lang="en"&gt;</code>: Root element with language attribute.</li>
+    <li><code>&lt;head&gt;</code>: Contains metadata, title, and links to external resources.</li>
+    <li><code>&lt;meta charset="UTF-8"&gt;</code>: Specifies character encoding.</li>
+    <li><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code>: Ensures proper rendering on mobile devices.</li>
+    <li><code>&lt;title&gt;</code>: Sets the page title shown in the browser tab.</li>
+    <li><code>&lt;link&gt;</code>: Links external stylesheets or other resources.</li>
+    <li><code>&lt;body&gt;</code>: Contains all the visible content of the page.</li>
+  </ul>
+
+  <h2 id="attributes">HTML Attributes</h2>
+  <p>HTML elements can have attributes that provide additional information. Attributes are in name/value pairs inside the opening tag, e.g., <code>name="value"</code>.</p>
+  <p>Example: <code>&lt;img src="image.jpg" alt="Description"&gt;</code></p>
+
+  <h2 id="common-elements">Common HTML Elements and Examples</h2>
+
+  <h3>Headings</h3>
+  <p>Headings are defined with <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code> tags.</p>
+  <div class="example">
+    <h1>This is an H1 heading</h1>
+    <h2>This is an H2 heading</h2>
+    <h3>This is an H3 heading</h3>
+  </div>
+
+  <h3>Paragraphs</h3>
+  <p>Paragraphs are created with <code>&lt;p&gt;</code> tags.</p>
+  <div class="example">
+    <p>This is a paragraph of text. It can contain <strong>bold</strong>, <em>italic</em>, and other inline elements.</p>
+  </div>
+
+  <h3>Lists</h3>
+  <h4>Unordered List</h4>
+  <p>Use <code>&lt;ul&gt;</code> and <code>&lt;li&gt;</code> for bullet points.</p>
+  <div class="example">
+    <ul>
+      <li>Item 1</li>
+      <li>Item 2</li>
+      <li>Item 3</li>
+    </ul>
+  </div>
+
+  <h4>Ordered List</h4>
+  <p>Use <code>&lt;ol&gt;</code> and <code>&lt;li&gt;</code> for numbered lists.</p>
+  <div class="example">
+    <ol>
+      <li>First item</li>
+      <li>Second item</li>
+      <li>Third item</li>
+    </ol>
+  </div>
+
+  <h3>Links</h3>
+  <p>Links are created with <code>&lt;a&gt;</code> tags using the <code>href</code> attribute.</p>
+  <div class="example">
+    <a href="https://www.example.com">Visit Example.com</a>
+  </div>
+
+  <h3>Images</h3>
+  <p>Images are embedded with <code>&lt;img&gt;</code> tags. Always include <code>alt</code> text.</p>
+  <div class="example">
+    <img src="https://via.placeholder.com/150" alt="Placeholder image">
+  </div>
+
+  <h3>Tables</h3>
+  <p>Tables are created with <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;td&gt;</code>, and optionally <code>&lt;th&gt;</code>.</p>
+  <div class="example">
+    <table border="1">
+      <tr>
+        <th>Name</th>
+        <th>Age</th>
+      </tr>
+      <tr>
+        <td>John</td>
+        <td>25</td>
+      </tr>
+      <tr>
+        <td>Jane</td>
+        <td>30</td>
+      </tr>
+    </table>
+  </div>
+
+  <h3>Forms</h3>
+  <p>Forms collect user input using <code>&lt;form&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code>, etc.</p>
+  <div class="example">
+    <form>
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name"><br><br>
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email"><br><br>
+      <textarea id="message" name="message" rows="4" cols="50">Enter your message here...</textarea><br><br>
+      <input type="submit" value="Submit">
+    </form>
+  </div>
+
+  <h3>Semantic Elements</h3>
+  <p>Semantic elements like <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code> provide meaning to the content.</p>
+  <div class="example">
+    <header>
+      <h1>Site Header</h1>
+    </header>
+    <nav>
+      <a href="#home">Home</a> | <a href="#about">About</a>
+    </nav>
+    <main>
+      <p>Main content goes here.</p>
+    </main>
+    <footer>
+      <p>Site Footer</p>
+    </footer>
+  </div>
+
+  <h2 id="text-formatting">Text Formatting</h2>
+  <ul>
+    <li><code>&lt;strong&gt;</code> or <code>&lt;b&gt;</code>: Bold text</li>
+    <li><code>&lt;em&gt;</code> or <code>&lt;i&gt;</code>: Italic text</li>
+    <li><code>&lt;u&gt;</code>: Underlined text</li>
+    <li><code>&lt;mark&gt;</code>: Highlighted text</li>
+    <li><code>&lt;del&gt;</code>: Deleted text</li>
+    <li><code>&lt;sup&gt;</code>: Superscript</li>
+    <li><code>&lt;sub&gt;</code>: Subscript</li>
+  </ul>
+  <div class="example">
+    <p>This is <strong>bold</strong>, <em>italic</em>, <u>underlined</u>, <mark>highlighted</mark>, <del>deleted</del>, E=mc<sup>2</sup>, H<sub>2</sub>O.</p>
+  </div>
+
+  <h2 id="all-tags">All HTML Tags</h2>
+  <p>Below is a comprehensive list of all standard HTML tags, organized by category, with explanations and examples.</p>
+
+  <h3>Document Structure</h3>
+  <ul>
+    <li><code>&lt;html&gt;</code>: The root element of an HTML document.</li>
+    <li><code>&lt;head&gt;</code>: Contains meta-information about the document.</li>
+    <li><code>&lt;body&gt;</code>: Contains the visible page content.</li>
+  </ul>
+
+  <h3>Metadata</h3>
+  <ul>
+    <li><code>&lt;title&gt;</code>: Defines the document's title, shown in the browser tab.</li>
+    <li><code>&lt;meta&gt;</code>: Provides metadata about the document (charset, viewport, etc.).</li>
+    <li><code>&lt;link&gt;</code>: Links external resources like stylesheets.</li>
+    <li><code>&lt;style&gt;</code>: Contains CSS styles.</li>
+    <li><code>&lt;base&gt;</code>: Specifies the base URL for relative URLs.</li>
+  </ul>
+  <div class="example">
+    <pre><code>&lt;head&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;link rel="stylesheet" href="styles.css"&gt;
+  &lt;style&gt;body { color: blue; }&lt;/style&gt;
+&lt;/head&gt;</code></pre>
+  </div>
+
+  <h3>Text Content</h3>
+  <ul>
+    <li><code>&lt;h1&gt; to &lt;h6&gt;</code>: Headings, with h1 being the most important.</li>
+    <li><code>&lt;p&gt;</code>: Defines a paragraph.</li>
+    <li><code>&lt;br&gt;</code>: Inserts a line break.</li>
+    <li><code>&lt;hr&gt;</code>: Creates a horizontal rule (thematic break).</li>
+    <li><code>&lt;blockquote&gt;</code>: Represents a section quoted from another source.</li>
+    <li><code>&lt;cite&gt;</code>: Indicates a citation or reference.</li>
+    <li><code>&lt;q&gt;</code>: Defines a short inline quotation.</li>
+    <li><code>&lt;abbr&gt;</code>: Defines an abbreviation or acronym.</li>
+    <li><code>&lt;address&gt;</code>: Defines contact information.</li>
+    <li><code>&lt;bdo&gt;</code>: Overrides the text direction.</li>
+  </ul>
+  <div class="example">
+    <p>This is a paragraph with a <br>line break.</p>
+    <hr>
+    <blockquote>"This is a blockquote."</blockquote>
+    <p><cite>The Great Gatsby</cite> is a novel by F. Scott Fitzgerald.</p>
+    <p><abbr title="HyperText Markup Language">HTML</abbr> is fun.</p>
+  </div>
+
+  <h3>Inline Text Semantics</h3>
+  <ul>
+    <li><code>&lt;strong&gt;</code>: Indicates strong importance (bold).</li>
+    <li><code>&lt;em&gt;</code>: Indicates emphasis (italic).</li>
+    <li><code>&lt;b&gt;</code>: Bold text (no semantic meaning).</li>
+    <li><code>&lt;i&gt;</code>: Italic text (no semantic meaning).</li>
+    <li><code>&lt;u&gt;</code>: Underlined text.</li>
+    <li><code>&lt;mark&gt;</code>: Highlighted text.</li>
+    <li><code>&lt;small&gt;</code>: Smaller text.</li>
+    <li><code>&lt;del&gt;</code>: Deleted text.</li>
+    <li><code>&lt;ins&gt;</code>: Inserted text.</li>
+    <li><code>&lt;sub&gt;</code>: Subscript.</li>
+    <li><code>&lt;sup&gt;</code>: Superscript.</li>
+    <li><code>&lt;code&gt;</code>: Inline code.</li>
+    <li><code>&lt;var&gt;</code>: Variable name.</li>
+    <li><code>&lt;samp&gt;</code>: Sample output.</li>
+    <li><code>&lt;kbd&gt;</code>: Keyboard input.</li>
+    <li><code>&lt;s&gt;</code>: Strikethrough text.</li>
+    <li><code>&lt;dfn&gt;</code>: Defines a term.</li>
+    <li><code>&lt;time&gt;</code>: Represents a date/time.</li>
+    <li><code>&lt;span&gt;</code>: Generic inline container.</li>
+  </ul>
+  <div class="example">
+    <p><strong>Strong</strong>, <em>emphasized</em>, <b>bold</b>, <i>italic</i>, <u>underline</u>, <mark>mark</mark>, <small>small</small>, <del>deleted</del>, <ins>inserted</ins>, H<sub>2</sub>O, E=mc<sup>2</sup>, <code>code</code>, <var>x</var>, <samp>output</samp>, <kbd>Ctrl+C</kbd>.</p>
+  </div>
+
+  <h3>Lists</h3>
+  <ul>
+    <li><code>&lt;ul&gt;</code>: Unordered list.</li>
+    <li><code>&lt;ol&gt;</code>: Ordered list.</li>
+    <li><code>&lt;li&gt;</code>: List item.</li>
+    <li><code>&lt;dl&gt;</code>: Description list.</li>
+    <li><code>&lt;dt&gt;</code>: Description term.</li>
+    <li><code>&lt;dd&gt;</code>: Description definition.</li>
+  </ul>
+  <div class="example">
+    <dl>
+      <dt>HTML</dt>
+      <dd>HyperText Markup Language</dd>
+      <dt>CSS</dt>
+      <dd>Cascading Style Sheets</dd>
+    </dl>
+  </div>
+
+  <h3>Links</h3>
+  <ul>
+    <li><code>&lt;a&gt;</code>: Defines a hyperlink.</li>
+  </ul>
+  <div class="example">
+    <a href="https://www.example.com" target="_blank">External Link</a>
+  </div>
+
+  <h3>Images and Multimedia</h3>
+  <ul>
+    <li><code>&lt;img&gt;</code>: Embeds an image.</li>
+    <li><code>&lt;audio&gt;</code>: Embeds audio content.</li>
+    <li><code>&lt;video&gt;</code>: Embeds video content.</li>
+    <li><code>&lt;source&gt;</code>: Specifies multiple media resources.</li>
+    <li><code>&lt;track&gt;</code>: Specifies text tracks for media.</li>
+  </ul>
+  <div class="example">
+    <audio controls>
+      <source src="audio.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+    <video width="320" height="240" controls>
+      <source src="movie.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <h3>Embedded Content</h3>
+  <ul>
+    <li><code>&lt;iframe&gt;</code>: Embeds another HTML page.</li>
+    <li><code>&lt;embed&gt;</code>: Embeds external content.</li>
+    <li><code>&lt;object&gt;</code>: Embeds external resources.</li>
+    <li><code>&lt;param&gt;</code>: Defines parameters for object.</li>
+    <li><code>&lt;picture&gt;</code>: Defines multiple sources for img.</li>
+  </ul>
+  <div class="example">
+    <iframe src="https://www.example.com" width="300" height="200"></iframe>
+  </div>
+
+  <h3>Tables</h3>
+  <ul>
+    <li><code>&lt;table&gt;</code>: Defines a table.</li>
+    <li><code>&lt;caption&gt;</code>: Table caption.</li>
+    <li><code>&lt;thead&gt;</code>: Table header.</li>
+    <li><code>&lt;tbody&gt;</code>: Table body.</li>
+    <li><code>&lt;tfoot&gt;</code>: Table footer.</li>
+    <li><code>&lt;tr&gt;</code>: Table row.</li>
+    <li><code>&lt;th&gt;</code>: Table header cell.</li>
+    <li><code>&lt;td&gt;</code>: Table data cell.</li>
+    <li><code>&lt;col&gt;</code>: Specifies column properties.</li>
+    <li><code>&lt;colgroup&gt;</code>: Groups columns.</li>
+  </ul>
+  <div class="example">
+    <table border="1">
+      <caption>Sample Table</caption>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Age</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>John</td>
+          <td>25</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Forms</h3>
+  <ul>
+    <li><code>&lt;form&gt;</code>: Defines an HTML form.</li>
+    <li><code>&lt;input&gt;</code>: Input control.</li>
+    <li><code>&lt;textarea&gt;</code>: Multi-line text input.</li>
+    <li><code>&lt;select&gt;</code>: Drop-down list.</li>
+    <li><code>&lt;option&gt;</code>: Option in select.</li>
+    <li><code>&lt;optgroup&gt;</code>: Groups options.</li>
+    <li><code>&lt;button&gt;</code>: Clickable button.</li>
+    <li><code>&lt;label&gt;</code>: Label for form control.</li>
+    <li><code>&lt;fieldset&gt;</code>: Groups form elements.</li>
+    <li><code>&lt;legend&gt;</code>: Caption for fieldset.</li>
+    <li><code>&lt;datalist&gt;</code>: Predefined options for input.</li>
+    <li><code>&lt;output&gt;</code>: Result of calculation.</li>
+    <li><code>&lt;progress&gt;</code>: Progress bar.</li>
+    <li><code>&lt;meter&gt;</code>: Scalar measurement.</li>
+  </ul>
+  <div class="example">
+    <form>
+      <fieldset>
+        <legend>Personal Info</legend>
+        <label for="fname">First name:</label>
+        <input type="text" id="fname" name="fname"><br>
+        <label for="cars">Choose a car:</label>
+        <select id="cars" name="cars">
+          <option value="volvo">Volvo</option>
+          <option value="saab">Saab</option>
+        </select><br>
+        <button type="submit">Submit</button>
+      </fieldset>
+    </form>
+  </div>
+
+  <h3>Interactive Elements</h3>
+  <ul>
+    <li><code>&lt;details&gt;</code>: Collapsible content.</li>
+    <li><code>&lt;summary&gt;</code>: Summary for details.</li>
+    <li><code>&lt;dialog&gt;</code>: Dialog box.</li>
+    <li><code>&lt;menu&gt;</code>: Menu of commands.</li>
+    <li><code>&lt;menuitem&gt;</code>: Menu item (deprecated).</li>
+  </ul>
+  <div class="example">
+    <details>
+      <summary>Click to expand</summary>
+      <p>Hidden content revealed!</p>
+    </details>
+  </div>
+
+  <h3>Scripting</h3>
+  <ul>
+    <li><code>&lt;script&gt;</code>: Embeds or references JavaScript.</li>
+    <li><code>&lt;noscript&gt;</code>: Fallback for disabled scripts.</li>
+    <li><code>&lt;canvas&gt;</code>: Drawing area for graphics.</li>
+    <li><code>&lt;template&gt;</code>: Holds client-side content.</li>
+    <li><code>&lt;slot&gt;</code>: Placeholder in web components.</li>
+  </ul>
+  <div class="example">
+    <script>
+      console.log('Hello from script tag!');
+    </script>
+    <noscript>Your browser does not support JavaScript.</noscript>
+  </div>
+
+  <h3>Semantic Elements</h3>
+  <ul>
+    <li><code>&lt;header&gt;</code>: Header section.</li>
+    <li><code>&lt;nav&gt;</code>: Navigation links.</li>
+    <li><code>&lt;main&gt;</code>: Main content.</li>
+    <li><code>&lt;section&gt;</code>: Thematic grouping.</li>
+    <li><code>&lt;article&gt;</code>: Self-contained content.</li>
+    <li><code>&lt;aside&gt;</code>: Sidebar content.</li>
+    <li><code>&lt;footer&gt;</code>: Footer section.</li>
+    <li><code>&lt;figure&gt;</code>: Self-contained content with caption.</li>
+    <li><code>&lt;figcaption&gt;</code>: Caption for figure.</li>
+    <li><code>&lt;div&gt;</code>: Generic container.</li>
+  </ul>
+  <div class="example">
+    <section>
+      <article>
+        <h2>Article Title</h2>
+        <p>Article content.</p>
+      </article>
+    </section>
+  </div>
+
+  <h3>Obsolete and Deprecated Tags</h3>
+  <p>These tags are no longer recommended for use in modern HTML:</p>
+  <ul>
+    <li><code>&lt;center&gt;</code>: Centers content (use CSS).</li>
+    <li><code>&lt;font&gt;</code>: Sets font (use CSS).</li>
+    <li><code>&lt;big&gt;</code>: Larger text (use CSS).</li>
+    <li><code>&lt;strike&gt;</code>: Strikethrough (use &lt;del&gt; or CSS).</li>
+    <li><code>&lt;tt&gt;</code>: Teletype text (use CSS).</li>
+    <li><code>&lt;frame&gt;</code>, <code>&lt;frameset&gt;</code>: Frames (use &lt;iframe&gt;).</li>
+    <li><code>&lt;applet&gt;</code>: Java applets (use &lt;object&gt;).</li>
+  </ul>
+
+    </main>
+  </div>
+
+  <script>
+    // Logout functionality
+    document.getElementById('logoutBtn').addEventListener('click', function() {
+      // Clear session storage
+      sessionStorage.removeItem('accessPassword');
+      sessionStorage.removeItem('authEmail');
+      sessionStorage.removeItem('authTimestamp');
+      
+      // Redirect to payment gate
+      window.location.href = 'payment-gate.html';
+    });
+  </script>
+</body>
+</html>

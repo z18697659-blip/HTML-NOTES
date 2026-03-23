@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Access R.Code By Riah - Payment Required</title>
+  <link rel="stylesheet" href="payment-style.css">
+  <style>
+    body{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:linear-gradient(135deg,#2563eb,#1d4ed8);margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+    .card{background:#fff;border-radius:14px;max-width:600px;width:100%;box-shadow:0 8px 28px rgba(0,0,0,.2);overflow:hidden;}
+    .card header{padding:1.3rem 1.5rem;background:#0747a6;color:#fff;text-align:center;}
+    .card header h1{margin:0;font-size:1.5rem;}
+    .card section{padding:1.5rem;}
+    .info{margin:1rem 0;color:#333;line-height:1.45;}
+    .form-group{margin-bottom:1rem;}
+    label{display:block;margin-bottom:.4rem;font-weight:600;}
+    textarea,input{width:100%;padding:.65rem .75rem;border:1px solid #cbd5e1;border-radius:8px;font-size:1rem;}
+    .btn{background:#2563eb;color:#fff;border:none;border-radius:8px;padding:.75rem 1rem;font-size:1rem;cursor:pointer;width:100%;}
+    .btn:hover{background:#1d4ed8;}
+    .message{border-radius:8px;padding:.9rem 1rem;margin-top:1rem;display:none;}
+    .message.error{background:#fee2e2;color:#991b1b;border:1px solid #fecaca;}
+    .message.success{background:#d1fae5;color:#064e3b;border:1px solid #6ee7b7;}
+    .success-panel{display:none;padding:1.5rem;text-align:center;}
+    .success-panel code{display:block;margin:1rem auto;padding:.75rem 1rem;background:#f3f4f6;border-radius:8px;color:#065f46;font-weight:700;}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <header><h1>Payment Required</h1></header>
+    <section>
+      <p class="info">Pay <strong>KSh 50</strong> via M-Pesa to <strong id="phoneNumber">0708443059</strong>. Paste the exact confirmation message to verify and unlock notes.</p>
+      <button type="button" class="btn" id="copyPhoneBtn" style="margin-bottom:1rem;">Copy Phone Number</button>
+      <form id="paymentForm">
+        <div class="form-group">
+          <label for="mpesaCode">M-Pesa Confirmation Message</label>
+          <textarea id="mpesaCode" name="mpesaCode" rows="4" placeholder="e.g. CONFIRMED KSh50.00 sent to..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required>
+        </div>
+        <button type="submit" class="btn">Verify Payment</button>
+      </form>
+      <div id="errorMessage" class="message error"></div>
+      <div id="successMessage" class="message success">Payment confirmed. Redirecting to notes...</div>
+      <div id="successPanel" class="success-panel">
+        <p>Access granted.</p>
+        <code id="accessPassword"></code>
+        <button class="btn" id="goNotes">Go to Notes</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function checkValidCode(msg) {
+      const up=msg.toUpperCase();
+      // Must include amount and confirmation status; name is validated separately.
+      if(!/(50|50\.00|FIFTY)/.test(up)) return false;
+      return /CONFIRMED|SENT|RECEIVED|SUCCESS|COMPLETED|TXN/.test(up);
+    }
+
+    function checkValidSender(msg){
+      const up=msg.toUpperCase();
+      return /ZACHARIA\s*GICHUHI\s*KIBE|ZACHARIA\s*KIBE|ZACHARIA\s*GICHUHI|GICHUHI\s*KIBE|KIBE/.test(up);
+    }
+
+    function generatePassword(email){
+      const base=email+Date.now();
+      let h=0; for(let i=0;i<base.length;i++){h=(h<<5)-h+base.charCodeAt(i);h=h&h;}
+      const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      let out='RCODE-';
+      for(let i=0;i<12;i++){out += chars[Math.abs((h+i)%chars.length)];}
+      return out;
+    }
+
+    const form=document.getElementById('paymentForm');
+    const err=document.getElementById('errorMessage');
+    const success=document.getElementById('successMessage');
+    const panel=document.getElementById('successPanel');
+    const passbox=document.getElementById('accessPassword');
+    const copyPhoneBtn=document.getElementById('copyPhoneBtn');
+    const phoneNumber=document.getElementById('phoneNumber').textContent.trim();
+
+    copyPhoneBtn.addEventListener('click',function(){
+      navigator.clipboard.writeText(phoneNumber).then(()=>{
+        const old=copyPhoneBtn.textContent;
+        copyPhoneBtn.textContent='Copied!';
+        setTimeout(()=>{copyPhoneBtn.textContent=old;},1500);
+      });
+    });
+
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      err.style.display='none';
+      success.style.display='none';
+      panel.style.display='none';
+      const code=document.getElementById('mpesaCode').value.trim();
+      const email=document.getElementById('email').value.trim();
+      if(!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)){err.textContent='Enter valid email';err.style.display='block';return;}
+      if(!code||!checkValidCode(code)){
+        err.textContent='Invalid M-Pesa message: must include amount 50 and confirmed status';err.style.display='block';return;
+      }
+      if(!checkValidSender(code)){
+        err.textContent='Unable to verify.Please paste the correct confirmation message';err.style.display='block';return;
+      }
+      const password=generatePassword(email);
+      sessionStorage.setItem('accessPassword',password);
+      success.style.display='block';
+      passbox.textContent=password;
+      panel.style.display='block';
+      setTimeout(()=>{window.location.href='index.html';},1500);
+    });
+
+    document.getElementById('goNotes').addEventListener('click',function(){window.location.href='index.html';});
+  </script>
+</body>
+</html>
